@@ -1,13 +1,13 @@
-"use client"
+"use client";
 
-import { useState, useEffect } from "react"
-import { ChevronLeft, ChevronRight, ArrowUpRight } from "lucide-react"
+import { useState, useEffect } from "react";
+import { ChevronLeft, ChevronRight, ArrowUpRight } from "lucide-react";
 
 export default function ImageCarousel() {
-  const [currentSlide, setCurrentSlide] = useState(0)
+  const [currentSlide, setCurrentSlide] = useState(0);
   const slides = [
     {
-      src: "https://images.unsplash.com/photo-1621619856624-42fd193a0661?w=1080&q=80",
+      src: "https://images.unsplash.com/photo-1588528402605-1f9d0eb7a6d6?q=80&w=1470&auto=format&fit=crop",
       alt: "Strength training with barbell",
     },
     {
@@ -15,33 +15,33 @@ export default function ImageCarousel() {
       alt: "Outdoor push-up workout",
     },
     {
-      src: "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=1600&q=80",
+      src: "https://images.unsplash.com/photo-1706029831387-fd8bc3d27d01?q=80&w=1470&auto=format&fit=crop",
       alt: "Kettlebell training",
     },
     {
       src: "https://images.unsplash.com/photo-1434682881908-b43d0467b798?w=800&q=80",
       alt: "Sprint training at track",
     },
-  ]
+  ];
 
   useEffect(() => {
     const timer = setInterval(() => {
-      setCurrentSlide((prev) => (prev + 1) % slides.length)
-    }, 6000)
-    return () => clearInterval(timer)
-  }, [slides.length])
+      setCurrentSlide((prev) => (prev + 1) % slides.length);
+    }, 6000);
+    return () => clearInterval(timer);
+  }, [slides.length]);
 
   const goToSlide = (index: number) => {
-    setCurrentSlide(index)
-  }
+    setCurrentSlide(index);
+  };
 
   const nextSlide = () => {
-    setCurrentSlide((prev) => (prev + 1) % slides.length)
-  }
+    setCurrentSlide((prev) => (prev + 1) % slides.length);
+  };
 
   const prevSlide = () => {
-    setCurrentSlide((prev) => (prev - 1 + slides.length) % slides.length)
-  }
+    setCurrentSlide((prev) => (prev - 1 + slides.length) % slides.length);
+  };
 
   return (
     <div className="relative overflow-hidden rounded-3xl bg-neutral-900 w-full ring-1 ring-white/10">
@@ -51,7 +51,9 @@ export default function ImageCarousel() {
           <div
             key={index}
             className={`absolute inset-0 transition-opacity duration-500 ease-out ${
-              index === currentSlide ? "opacity-100" : "opacity-0 pointer-events-none"
+              index === currentSlide
+                ? "opacity-100"
+                : "opacity-0 pointer-events-none"
             }`}
             aria-hidden={index !== currentSlide}
           >
@@ -79,17 +81,6 @@ export default function ImageCarousel() {
           <ChevronRight className="h-4 w-4 sm:h-5 sm:w-5" />
         </button>
 
-        {/* Bottom left CTA - improved mobile responsiveness */}
-        <div className="absolute left-2 sm:left-4 bottom-2 sm:bottom-4">
-          <a
-            href="#services"
-            className="inline-flex items-center gap-2 rounded-xl px-3 sm:px-4 py-2 text-xs sm:text-sm font-medium backdrop-blur transition text-neutral-900 font-work-sans bg-green-500 hover:bg-green-400"
-          >
-            View Program
-            <ArrowUpRight className="h-3 w-3 sm:h-4 sm:w-4" />
-          </a>
-        </div>
-
         {/* Bottom center dots */}
         <div className="absolute bottom-2 sm:bottom-4 inset-x-0 flex items-center justify-center gap-2">
           {slides.map((_, index) => (
@@ -97,7 +88,9 @@ export default function ImageCarousel() {
               key={index}
               onClick={() => goToSlide(index)}
               className={`h-2 w-2 sm:h-2.5 sm:w-2.5 rounded-full transition ${
-                index === currentSlide ? "bg-emerald-400" : "bg-emerald-400/60 hover:bg-emerald-400/80"
+                index === currentSlide
+                  ? "bg-emerald-400"
+                  : "bg-emerald-400/60 hover:bg-emerald-400/80"
               }`}
               aria-label={`Go to slide ${index + 1}`}
             />
@@ -112,5 +105,5 @@ export default function ImageCarousel() {
         </div>
       </div>
     </div>
-  )
+  );
 }

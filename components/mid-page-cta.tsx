@@ -1,4 +1,4 @@
-import { Zap, MoveRight, Play } from "lucide-react"
+import { Zap, MoveRight, Play } from "lucide-react";
 
 export default function MidPageCTA() {
   return (
@@ -6,7 +6,10 @@ export default function MidPageCTA() {
       <div className="relative">
         <div
           className="pointer-events-none absolute inset-x-0 -top-20 h-56 opacity-30 blur-3xl"
-          style={{ background: "radial-gradient(60% 60% at 50% 0%, rgba(34,197,94,0.18), rgba(34,197,94,0) 60%)" }}
+          style={{
+            background:
+              "radial-gradient(60% 60% at 50% 0%, rgba(34,197,94,0.18), rgba(34,197,94,0) 60%)",
+          }}
         ></div>
         <div className="grid grid-cols-1 md:grid-cols-12 gap-0">
           <div className="md:col-span-7 p-4 sm:p-6 md:p-10">
@@ -18,7 +21,8 @@ export default function MidPageCTA() {
               Get your personalized starter blueprint.
             </h3>
             <p className="mt-3 text-sm sm:text-base text-neutral-300 font-work-sans">
-              Answer 6 quick questions and receive a free 7‑day plan tailored to your space, schedule, and goal.
+              Answer 6 quick questions and receive a free 7‑day plan tailored to
+              your space, schedule, and goal.
             </p>
             <div className="mt-6 flex flex-col sm:flex-row gap-3">
               <a
@@ -27,13 +31,6 @@ export default function MidPageCTA() {
               >
                 Start assessment
                 <MoveRight className="h-4 w-4" />
-              </a>
-              <a
-                href="#"
-                className="inline-flex items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-medium transition bg-neutral-900 ring-1 ring-white/10 hover:bg-neutral-800 text-white font-work-sans"
-              >
-                See how it works
-                <Play className="h-4 w-4" />
               </a>
             </div>
             <div className="mt-6 flex flex-col sm:flex-row items-start sm:items-center gap-2 sm:gap-4 text-xs text-white/70">
@@ -60,5 +57,5 @@ export default function MidPageCTA() {
         </div>
       </div>
     </section>
-  )
+  );
 }
